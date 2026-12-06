@@ -30,6 +30,7 @@
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', cursive;
 
   /* Radii & Shadows */
   --radius-sm: 10px;
@@ -64,6 +65,8 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(20, 21, 24, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -150,8 +153,27 @@ h2.display-title {
   font-size: clamp(2rem, 3.6vw, 3.1rem);
 }
 
-h3.display-title {
-  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+.display-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.section .display-title em,
+.section--sand .display-title em {
+  color: var(--accent);
+}
+
+.script-note {
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.script-note--light {
+  color: var(--gold);
 }
 
 .section-header {
@@ -492,26 +514,71 @@ h3.display-title {
 }
 
 .hero-card {
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  position: relative;
+  background: rgba(255, 253, 247, 0.97);
+  color: var(--ink);
+  border: 2px solid var(--gold);
   border-radius: var(--radius-lg);
   padding: 28px;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px dashed rgba(20, 21, 24, 0.18);
+}
+
+.ticket-stamp {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--bg-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .hero-card-title {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 6px;
+  color: var(--bg-deep);
+  margin-bottom: 4px;
 }
 
 .hero-card-sub {
   font-size: 0.9rem;
-  color: var(--on-dark-muted);
-  margin-bottom: 20px;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.dest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dest-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sand);
+  color: var(--bg-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.dest-chip:hover {
+  background: var(--gold);
+  border-color: var(--gold-dark);
 }
 
 .quick-trip-form {
@@ -521,11 +588,11 @@ h3.display-title {
 
 .quick-trip-form label {
   display: block;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--ink-muted);
   margin-bottom: 6px;
 }
 
@@ -534,14 +601,52 @@ h3.display-title {
   width: 100%;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(7, 41, 49, 0.55);
-  color: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink);
   outline: none;
+  transition: border-color var(--transition);
+}
+
+.quick-trip-form input:focus,
+.quick-trip-form select:focus {
+  border-color: var(--accent);
 }
 
 .quick-trip-form input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--ink-light);
+}
+
+/* Destination Marquee Ribbon */
+.destination-ribbon {
+  background: var(--bg-deep);
+  color: var(--gold);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ribbon-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  animation: ribbonScroll 28s linear infinite;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ribbon-sep {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+@keyframes ribbonScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* Sub-page Banner */
@@ -774,15 +879,90 @@ h3.display-title {
 
 .split-media {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: 14px 14px 44px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
+  transform: rotate(-1.2deg);
+  transition: transform var(--transition);
+}
+
+.split-media:hover {
+  transform: rotate(0deg);
 }
 
 .split-media img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 8px;
+}
+
+.polaroid-caption {
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Traveler Postcards / Testimonials */
+.postcard {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.postcard:nth-child(2) {
+  border-top-color: var(--accent);
+}
+
+.postcard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.postcard-stars {
+  color: var(--gold-dark);
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+}
+
+.postcard-quote {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.4;
+  color: var(--bg-deep);
+}
+
+.postcard-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.author-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .floating-note {
@@ -988,11 +1168,26 @@ h3.display-title {
    Workflow Timeline & FAQ
    ========================================================================== */
 .workflow-steps {
+  position: relative;
   display: grid;
   gap: 24px;
+  padding-left: 24px;
+}
+
+.workflow-steps::before {
+  content: '';
+  position: absolute;
+  left: 60px;
+  top: 44px;
+  bottom: 44px;
+  width: 2px;
+  border-left: 2px dashed rgba(214, 31, 31, 0.35);
+  z-index: 0;
 }
 
 .step-card {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 88px 1fr auto;
   gap: 24px;

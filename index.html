@@ -7,7 +7,7 @@
   <meta name="description" content="Chesta &amp; Chesta — Bespoke travel &amp; tourism itineraries, group expeditions, and curated destination events." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
@@ -75,7 +75,7 @@
             <span class="hero-dot" aria-hidden="true"></span>
             Chesta &amp; Chesta • Travel &amp; Tourism Collective
           </span>
-          <h1 class="display-title">Journeys Crafted With Wonder, Culture &amp; Effortless Grace.</h1>
+          <h1 class="display-title">Journeys Crafted With <em>Wonder</em>, Culture &amp; <em>Grace.</em></h1>
           <p class="hero-lead">
             From coastal escapes and Himalayan sunrise treks to destination celebrations and corporate retreats, Chesta &amp; Chesta designs unforgettable travel experiences for explorers worldwide.
           </p>
@@ -86,12 +86,22 @@
         </div>
 
         <aside class="hero-card" aria-label="Quick Trip Planner">
+          <div class="ticket-header">
+            <span class="script-note" style="font-size:1.25rem;">Your Custom Boarding Pass</span>
+            <span class="ticket-stamp">2026 Departures</span>
+          </div>
           <h2 class="hero-card-title">Start Your Escape</h2>
-          <p class="hero-card-sub">Tell us where you dream of going and jump straight to a custom plan.</p>
+          <p class="hero-card-sub">Pick a dream spot below or enter your own destination to build a tailored brief.</p>
           <form class="quick-trip-form" data-quick-trip-form>
             <div>
               <label for="quick-dest">Preferred Destination</label>
-              <input id="quick-dest" type="text" placeholder="e.g., Amalfi Coast, Nepal, Bali, Dubai" />
+              <input id="quick-dest" type="text" placeholder="e.g., Dubai, Amalfi Coast, Nepal, Bali" />
+              <div class="dest-chips" aria-label="Popular destination suggestions">
+                <button type="button" class="dest-chip" data-dest-chip="Dubai &amp; UAE">Dubai &amp; UAE</button>
+                <button type="button" class="dest-chip" data-dest-chip="Amalfi Coast">Amalfi Coast</button>
+                <button type="button" class="dest-chip" data-dest-chip="Himalayan Nepal">Nepal</button>
+                <button type="button" class="dest-chip" data-dest-chip="Bali Retreat">Bali</button>
+              </div>
             </div>
             <div>
               <label for="quick-service">Experience Style</label>
@@ -108,6 +118,24 @@
         </aside>
       </div>
     </section>
+
+    <!-- Destination Marquee Ribbon -->
+    <div class="destination-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Dubai &amp; UAE Escapes</span><span class="ribbon-sep">&#10022;</span>
+        <span>Coastal Boat Charters</span><span class="ribbon-sep">&#10022;</span>
+        <span>Himalayan Sunrise Treks</span><span class="ribbon-sep">&#10022;</span>
+        <span>Sunset Destination Galas</span><span class="ribbon-sep">&#10022;</span>
+        <span>Corporate Retreats</span><span class="ribbon-sep">&#10022;</span>
+        <span>Heritage Old-Town Walks</span><span class="ribbon-sep">&#10022;</span>
+        <span>Dubai &amp; UAE Escapes</span><span class="ribbon-sep">&#10022;</span>
+        <span>Coastal Boat Charters</span><span class="ribbon-sep">&#10022;</span>
+        <span>Himalayan Sunrise Treks</span><span class="ribbon-sep">&#10022;</span>
+        <span>Sunset Destination Galas</span><span class="ribbon-sep">&#10022;</span>
+        <span>Corporate Retreats</span><span class="ribbon-sep">&#10022;</span>
+        <span>Heritage Old-Town Walks</span><span class="ribbon-sep">&#10022;</span>
+      </div>
+    </div>
 
     <!-- Trust Stats Strip -->
     <section class="stats-strip" aria-label="Key travel highlights">
@@ -194,9 +222,9 @@
       <div class="container split">
         <div class="split-media" data-reveal>
           <img src="assets/images/event-sunset-gala.jpg" alt="Travelers gathered at a sunset coastal dinner hosted by Chesta &amp; Chesta" />
-          <div class="floating-note">
+          <div class="polaroid-caption">
             <div>
-              <strong style="display:block;color:var(--bg-deep);">Chesta &amp; Chesta Concierge</strong>
+              <span class="script-note" style="display:block;">Golden hour hospitality, everywhere we go</span>
               <span style="font-size:0.84rem;color:var(--ink-muted);">Bespoke itineraries &amp; destination event hosting</span>
             </div>
             <a href="contact.html" class="btn btn--deep btn--sm">Get in Touch</a>
@@ -218,6 +246,61 @@
             <a href="about.html" class="btn btn--deep">Our Story</a>
             <a href="workflow.html" class="btn btn--outline">See Our 6-Step Workflow</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Traveler Postcards / Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Traveler Postcards</span>
+          <h2 class="display-title">Stories From Guests Who Traveled With Us</h2>
+          <p class="section-subtitle">Real moments of warmth, care, and discovery from our recent departures and group celebrations.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="postcard" data-reveal>
+            <div>
+              <div class="postcard-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="postcard-quote" style="margin-top:12px;">“Every transfer, boutique hotel, and sunset dinner felt effortless. We actually relaxed on vacation instead of worrying about schedules.”</p>
+            </div>
+            <div class="postcard-author">
+              <span class="author-badge">RK</span>
+              <div>
+                <strong style="display:block;font-size:0.92rem;">Riya &amp; Kabir</strong>
+                <span style="font-size:0.8rem;color:var(--ink-muted);">7-Day Coastal Escape</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="postcard" data-reveal>
+            <div>
+              <div class="postcard-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="postcard-quote" style="margin-top:12px;">“Chesta &amp; Chesta coordinated our 35-person leadership retreat from flights to the final gala evening without a single hiccup.”</p>
+            </div>
+            <div class="postcard-author">
+              <span class="author-badge">NS</span>
+              <div>
+                <strong style="display:block;font-size:0.92rem;">Nadia S.</strong>
+                <span style="font-size:0.8rem;color:var(--ink-muted);">Corporate Offsite • Dubai</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="postcard" data-reveal>
+            <div>
+              <div class="postcard-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="postcard-quote" style="margin-top:12px;">“Our mountain sunrise trek was magical. Having local guides who genuinely cared about our comfort made all the difference.”</p>
+            </div>
+            <div class="postcard-author">
+              <span class="author-badge">AM</span>
+              <div>
+                <strong style="display:block;font-size:0.92rem;">Arjun M.</strong>
+                <span style="font-size:0.8rem;color:var(--ink-muted);">Highland Ridge Expedition</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

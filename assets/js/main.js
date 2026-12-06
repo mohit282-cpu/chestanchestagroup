@@ -163,9 +163,17 @@ function initQuickTripForm() {
   const form = document.querySelector('[data-quick-trip-form]');
   if (!form) return;
 
+  const destInput = form.querySelector('#quick-dest');
+  form.querySelectorAll('[data-dest-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (destInput) destInput.value = chip.getAttribute('data-dest-chip') || '';
+      destInput?.focus();
+    });
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const dest = form.querySelector('#quick-dest')?.value.trim() || '';
+    const dest = destInput?.value.trim() || '';
     const type = form.querySelector('#quick-service')?.value || 'Custom Tour Packages';
     const params = new URLSearchParams();
     if (dest) params.set('destination', dest);
