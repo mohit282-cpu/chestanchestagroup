@@ -282,22 +282,31 @@ h2.display-title {
    Header & Navigation
    ========================================================================== */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 1000;
-  height: var(--nav-height);
+  width: min(calc(100% - 32px), 1180px);
+  height: 64px;
   display: flex;
   align-items: center;
+  border-radius: var(--radius-pill);
   background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--gold);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   transition: box-shadow var(--transition), background-color var(--transition);
 }
 
 .site-header.is-scrolled {
   background-color: #FFFFFF;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.site-header .container {
+  padding: 0 14px;
 }
 
 .nav-wrap {
@@ -444,13 +453,15 @@ h2.display-title {
 .mobile-drawer {
   display: none;
   position: fixed;
-  inset: var(--nav-height) 0 0 0;
+  inset: 94px 16px 16px 16px;
   background-color: var(--bg-cream);
   z-index: 999;
-  padding: 28px 24px 40px;
+  padding: 24px 20px 32px;
   flex-direction: column;
   gap: 10px;
-  border-top: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-lg);
   overflow-y: auto;
 }
 
@@ -469,10 +480,10 @@ h2.display-title {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: calc(92vh - var(--nav-height));
+  min-height: calc(100vh - 52px);
   display: flex;
   align-items: center;
-  padding: 64px 0 80px;
+  padding: 104px 0 44px;
   overflow: hidden;
   color: #FFFFFF;
 }
@@ -722,7 +733,7 @@ h2.display-title {
 /* Sub-page Banner */
 .page-banner {
   position: relative;
-  padding: 72px 0 68px;
+  padding: 124px 0 64px;
   background: linear-gradient(125deg, var(--bg-deep-dark) 0%, var(--bg-deep) 65%, #2B2412 100%);
   color: #FFFFFF;
   overflow: hidden;
