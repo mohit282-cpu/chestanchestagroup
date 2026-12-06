@@ -1,51 +1,51 @@
 /* ==========================================================================
    Chesta & Chesta — Travel & Tourism Design System
-   Logo-Inspired Palette: Golden Sun Yellow, Crimson Red, Obsidian Charcoal
+   Logo-Inspired Palette: Crisp White, Obsidian Charcoal, Golden Yellow, Crimson Red
    ========================================================================== */
 
 :root {
   /* Color Tokens */
-  --bg-cream: #FFFDF7;
-  --bg-sand: #FFF6D6;
+  --bg-cream: #FFFFFF;
+  --bg-sand: #F5F6F8;
   --bg-white: #FFFFFF;
-  --bg-deep: #15161A;
-  --bg-deep-dark: #0C0D10;
-  --bg-sage: #2A2419;
+  --bg-deep: #111215;
+  --bg-deep-dark: #090A0C;
+  --bg-sage: #1E1F24;
 
   --accent: #D61F1F;
   --accent-hover: #B41717;
-  --accent-soft: rgba(214, 31, 31, 0.11);
+  --accent-soft: rgba(214, 31, 31, 0.1);
   --gold: #F6D32D;
   --gold-dark: #D9B212;
 
-  --ink: #141518;
-  --ink-muted: #4D515C;
-  --ink-light: #767B87;
-  --on-dark: #FFFDF7;
-  --on-dark-muted: rgba(255, 253, 247, 0.78);
+  --ink: #111215;
+  --ink-muted: #4A4E5A;
+  --ink-light: #6E7381;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: rgba(255, 255, 255, 0.8);
 
-  --border: rgba(20, 21, 24, 0.1);
-  --border-strong: rgba(20, 21, 24, 0.18);
+  --border: #E2E5EA;
+  --border-strong: #CBD0D8;
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-script: 'Caveat', cursive;
 
-  /* Radii & Shadows */
+  /* Radii & Grounded Elevation */
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 4px 16px rgba(11, 59, 70, 0.06);
-  --shadow-md: 0 12px 32px rgba(11, 59, 70, 0.09);
-  --shadow-lg: 0 24px 60px rgba(7, 41, 49, 0.16);
+  --shadow-sm: 0 2px 8px rgba(17, 18, 21, 0.05);
+  --shadow-md: 0 6px 16px rgba(17, 18, 21, 0.07);
+  --shadow-lg: 0 10px 24px rgba(17, 18, 21, 0.1);
 
   /* Layout */
   --container: 1200px;
   --nav-height: 80px;
-  --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Reset & Base */
@@ -65,8 +65,6 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-cream);
-  background-image: radial-gradient(rgba(20, 21, 24, 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -191,6 +189,7 @@ h2.display-title {
   margin-top: 14px;
   font-size: 1.05rem;
   color: var(--ink-muted);
+  max-width: 60ch;
 }
 
 .section--deep .section-subtitle {
@@ -219,12 +218,10 @@ h2.display-title {
 .btn--primary {
   background-color: var(--accent);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px rgba(217, 107, 67, 0.28);
 }
 
 .btn--primary:hover {
   background-color: var(--accent-hover);
-  box-shadow: 0 14px 30px rgba(217, 107, 67, 0.36);
 }
 
 .btn--deep {
@@ -274,15 +271,15 @@ h2.display-title {
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background-color: rgba(255, 253, 247, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 2px solid rgba(246, 211, 45, 0.55);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
   transition: box-shadow var(--transition), background-color var(--transition);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(255, 253, 247, 0.98);
+  background-color: #FFFFFF;
   box-shadow: var(--shadow-sm);
 }
 
@@ -335,9 +332,9 @@ h2.display-title {
 }
 
 .brand-tag {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -501,9 +498,9 @@ h2.display-title {
 
 .hero-lead {
   margin-top: 20px;
-  font-size: 1.12rem;
-  color: rgba(248, 245, 240, 0.88);
-  max-width: 580px;
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 50ch;
 }
 
 .hero-cta-row {
@@ -515,12 +512,11 @@ h2.display-title {
 
 .hero-card {
   position: relative;
-  background: rgba(255, 253, 247, 0.97);
+  background: #FFFFFF;
   color: var(--ink);
   border: 2px solid var(--gold);
   border-radius: var(--radius-lg);
   padding: 28px;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
 }
 
 .ticket-header {
@@ -529,17 +525,17 @@ h2.display-title {
   justify-content: space-between;
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 1.5px dashed rgba(20, 21, 24, 0.18);
+  border-bottom: 1.5px dashed var(--border-strong);
 }
 
 .ticket-stamp {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 6px;
   background: var(--gold);
   color: var(--bg-deep);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -565,12 +561,12 @@ h2.display-title {
 }
 
 .dest-chip {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: var(--bg-sand);
   color: var(--bg-deep);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--transition), border-color var(--transition);
@@ -588,9 +584,9 @@ h2.display-title {
 
 .quick-trip-form label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
   margin-bottom: 6px;
@@ -756,13 +752,12 @@ h2.display-title {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
 }
 
 .card-media {
@@ -789,12 +784,11 @@ h2.display-title {
   left: 14px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(7, 41, 49, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(17, 18, 21, 0.84);
   color: #FFFFFF;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .card-body {
@@ -843,29 +837,38 @@ h2.display-title {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 28px;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(217, 107, 67, 0.32);
+  border-color: var(--accent);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.card-head .card-title {
+  margin-bottom: 0;
 }
 
 .icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background-color: var(--accent-soft);
   color: var(--accent);
   display: grid;
   place-items: center;
-  margin-bottom: 18px;
+  flex-shrink: 0;
 }
 
 .icon-box--deep {
-  background-color: rgba(11, 59, 70, 0.1);
+  background-color: var(--bg-sand);
   color: var(--bg-deep);
 }
 
@@ -879,11 +882,11 @@ h2.display-title {
 
 .split-media {
   position: relative;
-  padding: 14px 14px 44px;
+  padding: 14px 14px 36px;
   background: #FFFFFF;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   transform: rotate(-1.2deg);
   transition: transform var(--transition);
 }
@@ -909,17 +912,16 @@ h2.display-title {
 
 /* Traveler Postcards / Testimonials */
 .postcard {
-  background: #FFFFFF;
+  background: var(--bg-sand);
   border: 1px solid var(--border);
   border-top: 4px solid var(--gold);
   border-radius: var(--radius-md);
   padding: 28px;
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .postcard:nth-child(2) {
@@ -1058,9 +1060,9 @@ h2.display-title {
 }
 
 .gallery-cat {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 4px;
@@ -1196,14 +1198,16 @@ h2.display-title {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 28px;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.step-card .card-text {
+  max-width: 60ch;
 }
 
 .step-card:hover {
   transform: translateX(6px);
   border-color: var(--accent);
-  box-shadow: var(--shadow-md);
 }
 
 .step-num {
@@ -1316,14 +1320,12 @@ h2.display-title {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: var(--shadow-sm);
 }
 
 .tier-card--featured {
   background: var(--bg-deep);
   color: #FFFFFF;
-  border-color: var(--bg-deep);
-  box-shadow: var(--shadow-lg);
+  border: 2px solid var(--gold);
 }
 
 .tier-card--featured .card-text,
@@ -1351,7 +1353,6 @@ h2.display-title {
   color: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: 36px;
-  box-shadow: var(--shadow-lg);
 }
 
 .contact-info-list {
@@ -1382,7 +1383,6 @@ h2.display-title {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 36px;
-  box-shadow: var(--shadow-md);
 }
 
 .form-grid {
@@ -1452,7 +1452,7 @@ h2.display-title {
    ========================================================================== */
 .cta-box {
   background: linear-gradient(120deg, var(--bg-deep-dark) 0%, var(--bg-deep) 60%, #3A1616 100%);
-  border: 1px solid rgba(246, 211, 45, 0.28);
+  border: 2px solid var(--gold);
   color: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: 52px 48px;
@@ -1460,7 +1460,6 @@ h2.display-title {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  box-shadow: var(--shadow-lg);
 }
 
 .site-footer {
