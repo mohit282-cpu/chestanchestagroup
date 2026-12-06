@@ -3,15 +3,32 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initScrollProgress();
   initHeaderScroll();
   initMobileDrawer();
   initScrollReveal();
+  initStatCounters();
   initGalleryFilterAndLightbox();
   initAccordions();
   initQuickTripForm();
   initContactForm();
   initPreselectedService();
 });
+
+function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(bar);
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
 
 function initHeaderScroll() {
   const header = document.querySelector('.site-header');
@@ -48,6 +65,13 @@ function initScrollReveal() {
   const items = document.querySelectorAll('[data-reveal]');
   if (!items.length) return;
 
+  // Apply natural stagger to sibling cards inside grids and timelines
+  document.querySelectorAll('.grid-3, .grid-2, .grid-4, .stats-grid, .workflow-steps').forEach((group) => {
+    group.querySelectorAll('[data-reveal]').forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 85, 340)}ms`;
+    });
+  });
+
   if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-revealed'));
     return;
@@ -66,6 +90,42 @@ function initScrollReveal() {
   );
 
   items.forEach((el) => observer.observe(el));
+}
+
+function initStatCounters() {
+  const stats = document.querySelectorAll('.stat-value');
+  if (!stats.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const animateValue = (el, target, suffix) => {
+    const duration = 900;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw = el.textContent.trim();
+        const match = raw.match(/^(\d+)(\+?)$/);
+        if (match) {
+          animateValue(el, parseInt(match[1], 10), match[2]);
+        }
+        observer.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  stats.forEach((el) => observer.observe(el));
 }
 
 function initGalleryFilterAndLightbox() {
@@ -164,8 +224,11 @@ function initQuickTripForm() {
   if (!form) return;
 
   const destInput = form.querySelector('#quick-dest');
-  form.querySelectorAll('[data-dest-chip]').forEach((chip) => {
+  const chips = form.querySelectorAll('[data-dest-chip]');
+  chips.forEach((chip) => {
     chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('is-selected'));
+      chip.classList.add('is-selected');
       if (destInput) destInput.value = chip.getAttribute('data-dest-chip') || '';
       destInput?.focus();
     });
